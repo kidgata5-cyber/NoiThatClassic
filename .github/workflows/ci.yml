@@ -1,0 +1,46 @@
+name: CI Automation Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      test_group:
+        description: "Nhap smoke hoac de trong"
+        required: false
+        default: "smoke"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Run tests
+        run: |
+          if [ -n "${{ github.event.inputs.test_group }}" ]; then
+            mvn test -Dgroups=${{ github.event.inputs.test_group }}
+          else
+            mvn test -Dgroups=smoke
+          fi
+
+      - name: Upload test report to Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: |
+            target/surefire-reports/
+            test-output/
+          if-no-files-found: warn
