@@ -45,12 +45,12 @@ Khi dùng file cấu hình riêng trong Eclipse, thêm `-Dclassic.config="D:/JAV
 
 ## Tài khoản hiện có
 
-| Nhóm | Tên đăng nhập | Mật khẩu |
-| --- | --- | --- |
-| Khách hàng | khachhang | 123456 |
-| Nhân viên | nhanvien | 123456 |
-| Quản lý | quanly | 123456 |
-| Admin | admin | 123456 |
+| Nhóm       | Tên đăng nhập | Mật khẩu |
+| ---------- | ------------- | -------- |
+| Khách hàng | khachhang     | 123456   |
+| Nhân viên  | nhanvien      | 123456   |
+| Quản lý    | quanly        | 123456   |
+| Admin      | admin         | 123456   |
 
 Chọn đúng nhóm tại trang đăng nhập. Server xác thực và kiểm tra quyền với từng yêu cầu. Khách có thể tự đăng ký. Quản lý tạo tài khoản nhân viên. Admin tạo tài khoản nội bộ và chuyển quyền giữa nhân viên, quản lý. Mật khẩu được lưu bằng PBKDF2 với salt ngẫu nhiên. Định dạng mật khẩu trước đây vẫn đăng nhập được và được nâng cấp khi đăng nhập.
 
@@ -62,27 +62,27 @@ Trên một SQL Server mới, chạy `database/01-tao-database.sql` rồi `datab
 
 Migration nằm ở `src/main/resources/migration.sql` và `vn.classic.db.Migrations`. Ứng dụng bổ sung bảy bảng để thực hiện các nghiệp vụ có trong use case
 
-| Bảng | Mục đích |
-| --- | --- |
-| CoSo | Thông tin cơ sở và trạng thái hoạt động |
-| HoSoNhanVien | Chức vụ, ngày vào làm và cơ sở của tài khoản nội bộ |
-| NhatKy | Theo dõi hoạt động |
-| CauHinh | Thông tin liên hệ và giờ mở cửa |
-| LienHe | Tin nhắn khách và nội dung nhân viên đã xử lý |
-| KhoiPhucMatKhau | Yêu cầu xác minh và mã một lần |
-| BienDongKho | Nhật ký nhập, xuất, kiểm kê, bán hàng, hủy đơn và trả hàng |
+| Bảng            | Mục đích                                                   |
+| --------------- | ---------------------------------------------------------- |
+| CoSo            | Thông tin cơ sở và trạng thái hoạt động                    |
+| HoSoNhanVien    | Chức vụ, ngày vào làm và cơ sở của tài khoản nội bộ        |
+| NhatKy          | Theo dõi hoạt động                                         |
+| CauHinh         | Thông tin liên hệ và giờ mở cửa                            |
+| LienHe          | Tin nhắn khách và nội dung nhân viên đã xử lý              |
+| KhoiPhucMatKhau | Yêu cầu xác minh và mã một lần                             |
+| BienDongKho     | Nhật ký nhập, xuất, kiểm kê, bán hàng, hủy đơn và trả hàng |
 
 Các cột bổ sung lưu ảnh sản phẩm, trạng thái kinh doanh, giá vốn, hồ sơ tài khoản, phiên bản đăng nhập và khóa chống đặt đơn trùng. Các dòng đơn hàng mới lưu giá bán và giá vốn tại thời điểm đặt.
 
 ## Chức năng theo use case
 
-| Đối tượng | Chức năng và màn hình |
-| --- | --- |
-| Khách vãng lai | Xem, lọc theo danh mục/khoảng giá, sắp xếp và tìm sản phẩm, xem chi tiết và đánh giá, xem liên hệ/cơ sở, gửi lời nhắn, đăng ký |
-| Khách hàng | Đăng nhập, sửa hồ sơ/đổi mật khẩu, quản lý địa chỉ mặc định, thêm/sửa/xóa giỏ hàng, đặt COD, theo dõi và hủy đơn chờ xác nhận, lịch sử mua hàng, đánh giá sản phẩm đã nhận, gửi và theo dõi yêu cầu đổi trả |
-| Nhân viên | Xem/tìm đơn theo mã và người nhận, tạo đơn nhiều sản phẩm cho khách hàng có hồ sơ, xác nhận/giao/thu tiền COD, hủy đơn trước khi giao, xem lịch sử đơn, in phiếu bán hàng, tra tồn kho, ghi nội dung xử lý liên hệ |
-| Quản lý | Thêm/sửa/ngừng bán sản phẩm và tải ảnh, thêm/sửa/xóa danh mục rỗng, nhập/xuất/kiểm kê, xem biến động kho, tạo/sửa khách hàng, tạo/sửa/khóa nhân viên và gán cơ sở, nhận hàng trả/duyệt hoàn tiền hoặc từ chối, báo cáo doanh thu và lợi nhuận gộp |
-| Admin | Tài khoản/phân quyền/hồ sơ, quản lý cơ sở, danh mục dùng chung, doanh thu tổng quan, nhật ký hoạt động, yêu cầu khôi phục mật khẩu, liên hệ, cấu hình cửa hàng, sao lưu và khôi phục SQL Server |
+| Đối tượng      | Chức năng và màn hình                                                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Khách vãng lai | Xem, lọc theo danh mục/khoảng giá, sắp xếp và tìm sản phẩm, xem chi tiết và đánh giá, xem liên hệ/cơ sở, gửi lời nhắn, đăng ký                                                                                                                    |
+| Khách hàng     | Đăng nhập, sửa hồ sơ/đổi mật khẩu, quản lý địa chỉ mặc định, thêm/sửa/xóa giỏ hàng, đặt COD, theo dõi và hủy đơn chờ xác nhận, lịch sử mua hàng, đánh giá sản phẩm đã nhận, gửi và theo dõi yêu cầu đổi trả                                       |
+| Nhân viên      | Xem/tìm đơn theo mã và người nhận, tạo đơn nhiều sản phẩm cho khách hàng có hồ sơ, xác nhận/giao/thu tiền COD, hủy đơn trước khi giao, xem lịch sử đơn, in phiếu bán hàng, tra tồn kho, ghi nội dung xử lý liên hệ                                |
+| Quản lý        | Thêm/sửa/ngừng bán sản phẩm và tải ảnh, thêm/sửa/xóa danh mục rỗng, nhập/xuất/kiểm kê, xem biến động kho, tạo/sửa khách hàng, tạo/sửa/khóa nhân viên và gán cơ sở, nhận hàng trả/duyệt hoàn tiền hoặc từ chối, báo cáo doanh thu và lợi nhuận gộp |
+| Admin          | Tài khoản/phân quyền/hồ sơ, quản lý cơ sở, danh mục dùng chung, doanh thu tổng quan, nhật ký hoạt động, yêu cầu khôi phục mật khẩu, liên hệ, cấu hình cửa hàng, sao lưu và khôi phục SQL Server                                                   |
 
 Quên mật khẩu dùng luồng xác minh qua admin. Người dùng gửi tên đăng nhập và thông tin liên hệ. Admin xác minh ngoài hệ thống, cấp mã dùng một lần có hạn 30 phút rồi chuyển mã cho chủ tài khoản. Người dùng nhập mã tại `/reset`. Email tự động chưa được cấu hình. Nội dung trả lời liên hệ được lưu để nhân viên theo dõi và liên hệ trực tiếp với khách.
 
@@ -123,3 +123,4 @@ Xem [TIM-CODE-THEO-CHUC-NANG.md](TIM-CODE-THEO-CHUC-NANG.md). Mỗi chức năng
 ## Servlet - Service - DAO
 
 Xem [CAU-TRUC-DAO.md](CAU-TRUC-DAO.md) để tra các lớp DAO, service và luồng đăng nhập. SQL nghiệp vụ đã được tách khỏi servlet và service sang package `vn.classic.dao`.
+Thu pull request
