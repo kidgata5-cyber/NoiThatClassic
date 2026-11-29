@@ -10,6 +10,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("integration")
 @EnabledIfSystemProperty(named="classic.integration",matches="true")
 class WorkflowTest {
     private static Account customer,other,staff,manager,admin;

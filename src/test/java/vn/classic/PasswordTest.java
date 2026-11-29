@@ -2,9 +2,11 @@ package vn.classic;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Tag;
 import vn.classic.security.Password;
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("smoke")
 class PasswordTest {
     @Test
     @DisplayName("TC-AUTH-001 / TC-AUTH-007 / TC-AUTH-008 · Kiểm tra băm mật khẩu có salt và từ chối mật khẩu sai/lỗi")

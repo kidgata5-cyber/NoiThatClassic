@@ -3,6 +3,7 @@ package vn.classic.selenium;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.Tag;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -10,6 +11,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Các kịch bản đăng ký, đăng nhập, phân quyền đăng nhập và đăng xuất. */
+@Tag("ui")
 @EnabledIfSystemProperty(named = "classic.selenium", matches = "true")
 class AuthSeleniumTest extends SeleniumBase {
 

@@ -3,6 +3,7 @@ package vn.classic.selenium;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.Tag;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
@@ -15,6 +16,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Y4 - CRUD giao diện quản lý danh mục: Create, Read, Update, Delete. */
+@Tag("ui")
 @EnabledIfSystemProperty(named = "classic.selenium", matches = "true")
 class CategoryCrudSeleniumTest extends SeleniumBase {
 

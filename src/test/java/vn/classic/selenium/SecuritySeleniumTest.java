@@ -3,11 +3,13 @@ package vn.classic.selenium;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.Tag;
 import org.openqa.selenium.By;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Kiểm thử phân quyền truy cập khu vực quản lý. */
+@Tag("ui")
 @EnabledIfSystemProperty(named = "classic.selenium", matches = "true")
 class SecuritySeleniumTest extends SeleniumBase {
 

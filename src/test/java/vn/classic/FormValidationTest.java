@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Kiểm thử đơn vị (chỉ JUnit, không cần trình duyệt, Tomcat hay SQL Server) cho các quy tắc nhập liệu trong
  * vn.classic.web.Form. Mỗi test đối chiếu với Test Case ID trong workbook Y2. Chạy cùng build thường: mvnw.cmd test
  */
+@Tag("smoke")
 class FormValidationTest {
 
     /** Tạo Form giả lập một request chỉ có đúng một tham số. */

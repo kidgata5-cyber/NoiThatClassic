@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Kịch bản Selenium cho Giỏ hàng và Đơn hàng (TC-CART-001, TC-ORDER-001).
  * Lưu ý: test này thêm hàng vào giỏ và tạo đơn thật, nên chạy trên database thử nghiệm.
  */
+@Tag("ui")
 @EnabledIfSystemProperty(named = "classic.selenium", matches = "true")
 class ShoppingSeleniumTest extends SeleniumBase {
 

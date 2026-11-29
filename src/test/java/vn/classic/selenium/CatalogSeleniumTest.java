@@ -3,6 +3,7 @@ package vn.classic.selenium;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.Tag;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
@@ -12,6 +13,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Kiểm thử tìm kiếm danh mục sản phẩm trên website. */
+@Tag("ui")
 @EnabledIfSystemProperty(named = "classic.selenium", matches = "true")
 class CatalogSeleniumTest extends SeleniumBase {
 

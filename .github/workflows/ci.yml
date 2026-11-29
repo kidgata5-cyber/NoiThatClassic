@@ -2,45 +2,68 @@ name: CI Automation Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ main ]
   workflow_dispatch:
     inputs:
-      test_group:
-        description: "Nhap smoke hoac de trong"
+      group:
+        description: "Nhóm test (JUnit tag) cần chạy: smoke, ui, integration"
         required: false
-        default: "smoke"
+        default: smoke
 
 jobs:
-  build-and-test:
+  test:
     runs-on: ubuntu-latest
-
+    env:
+      # Push và pull request luôn chạy nhóm smoke. Chạy tay (workflow_dispatch) thì chọn được nhóm khác.
+      TEST_GROUP: ${{ github.event.inputs.group || 'smoke' }}
     steps:
-      - name: Checkout source code
+      - name: Lấy source code
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Cài Java 21 và cache Maven
         uses: actions/setup-java@v4
         with:
-          java-version: "21"
-          distribution: "temurin"
-          cache: "maven"
+          distribution: temurin
+          java-version: '21'
+          cache: maven
 
-      - name: Run tests
+      - name: Chạy test nhóm ${{ env.TEST_GROUP }}
+        run: mvn -B test -Dgroups="${TEST_GROUP}"
+
+      - name: Tạo báo cáo HTML từ kết quả Surefire
+        if: always()
+        run: mvn -B org.apache.maven.plugins:maven-surefire-report-plugin:3.2.5:report-only
+
+      - name: Ghi tóm tắt kết quả vào trang run
+        if: always()
         run: |
-          if [ -n "${{ github.event.inputs.test_group }}" ]; then
-            mvn test -Dgroups=${{ github.event.inputs.test_group }}
-          else
-            mvn test -Dgroups=smoke
-          fi
+          {
+            echo "### Kết quả test (nhóm: ${TEST_GROUP})"
+            echo
+            if ls target/surefire-reports/TEST-*.xml >/dev/null 2>&1; then
+              python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          t = f = e = s = 0
+          for p in glob.glob("target/surefire-reports/TEST-*.xml"):
+              r = ET.parse(p).getroot()
+              t += int(r.get("tests", 0)); f += int(r.get("failures", 0))
+              e += int(r.get("errors", 0)); s += int(r.get("skipped", 0))
+          print(f"- Tổng số test: {t}\n- Lỗi (failures): {f}\n- Lỗi hệ thống (errors): {e}\n- Bỏ qua (skipped): {s}")
+          PY
+            else
+              echo "Không có test nào chạy, hãy kiểm tra nhóm test và thẻ @Tag."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload test report to Artifacts
+      - name: Upload báo cáo lên Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report
+          name: test-report-${{ env.TEST_GROUP }}
           path: |
             target/surefire-reports/
-            test-output/
-          if-no-files-found: warn
+            target/site/surefire-report.html
+          if-no-files-found: error
+          retention-days: 30
