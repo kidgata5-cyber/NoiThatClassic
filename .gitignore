@@ -1,0 +1,9 @@
+/target/
+/.idea/
+/.classpath
+/.project
+/.settings/*
+!/.settings/org.eclipse.jst.jsp.core.prefs
+/runtime/
+/config/local.properties
+*.log

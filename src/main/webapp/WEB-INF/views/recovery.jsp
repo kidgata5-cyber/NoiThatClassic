@@ -1,0 +1,6 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ include file="header.jspf" %>
+<div class="page-heading"><h1>Khôi phục mật khẩu</h1></div><p class="muted">Xác minh người yêu cầu bằng thông tin tài khoản trước khi cấp mã. Mã dùng một lần và hết hạn sau 30 phút.</p>
+<c:if test="${not empty recoveryCode}"><div class="recovery-code" role="status"><p>Mã vừa cấp</p><code><c:out value="${recoveryCode}"/></code></div></c:if>
+<div class="table-wrap"><table><thead><tr><th>Tài khoản</th><th>Thông tin hồ sơ</th><th>Thông tin yêu cầu</th><th>Trạng thái</th><th></th></tr></thead><tbody><c:forEach items="${requests}" var="r"><tr><td><c:out value="${r.tenDangNhap}"/></td><td><c:out value="${r.hoTen}"/><br><c:out value="${r.email}"/><br><c:out value="${r.sdt}"/></td><td><c:out value="${r.ghiChu}"/></td><td>${r.daDung ? 'Đã sử dụng' : empty r.hanDung ? 'Chờ xác minh' : 'Đã cấp mã'}</td><td><c:if test="${not r.daDung}"><form method="post"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><input type="hidden" name="id" value="${r.maYeuCau}"><button data-confirm="Đã xác minh chủ tài khoản? Cấp mã mới sẽ vô hiệu mã cũ của yêu cầu này.">Cấp mã khôi phục</button></form></c:if></td></tr></c:forEach></tbody></table></div>
+<%@ include file="footer.jspf" %>

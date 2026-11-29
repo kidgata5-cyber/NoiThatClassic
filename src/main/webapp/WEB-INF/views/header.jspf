@@ -1,0 +1,57 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="vi_VN"/>
+<c:set var="base" value="${pageContext.request.contextPath}"/>
+<c:set var="workspace" value="${path.startsWith('/admin') or path.startsWith('/manager') or path.startsWith('/staff') or path.startsWith('/account') or (path eq '/profile' and not empty user)}"/>
+<c:set var="isHome" value="${path eq '/home' or path eq '/' or empty path}"/>
+<c:set var="area" value="${user.role eq 'customer' ? '/account' : user.role eq 'manager' ? '/manager' : user.role eq 'staff' ? '/staff' : '/admin'}"/>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#394a3e">
+  <meta name="description" content="Khám phá nội thất hiện đại cho không gian sống của bạn tại Classic Living.">
+  <title><c:out value="${empty title ? 'Classic Living · Nội thất cho tổ ấm' : title}"/></title>
+  <link rel="stylesheet" href="${base}/assets/styles.css?v=modern-2">
+  <script src="${base}/assets/app.js?v=modern-2" defer></script>
+</head>
+<body class="${workspace ? 'portal-page' : 'store-page'} ${isHome ? 'home-page' : ''}">
+<a class="skip-link" href="#main">Đến nội dung chính</a>
+<c:if test="${not workspace}"><div class="announcement"><span>ĐỂ MỖI NGÀY Ở NHÀ LÀ MỘT NGÀY ĐẸP.</span><a href="${base}/products">Khám phá bộ sưu tập <span aria-hidden="true">↗</span></a></div></c:if>
+<header class="header"><div class="header-inner">
+  <a class="logo" href="${base}/home" aria-label="Classic Living, trang chủ"><svg class="brand-mark" aria-hidden="true"><use href="${base}/assets/icons.svg#brand"/></svg><span class="wordmark">classic<span>living.</span></span></a>
+  <nav id="main-navigation" class="main-nav" aria-label="Điều hướng chính">
+    <a href="${base}/home" ${isHome ? 'aria-current="page"' : ''}>Trang chủ</a><a href="${base}/products" ${path eq '/products' or path eq '/product' ? 'aria-current="page"' : ''}>Bộ sưu tập</a><a href="${base}/contact" ${path eq '/contact' ? 'aria-current="page"' : ''}>Liên hệ</a>
+  </nav>
+  <div class="header-actions">
+    <a class="header-icon search-link" href="${base}/products" aria-label="Tìm sản phẩm"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#search"/></svg></a>
+    <c:if test="${empty user or user.role eq 'customer'}"><a class="header-icon cart-link" href="${base}/account/cart" aria-label="Giỏ hàng"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#bag"/></svg></a></c:if>
+    <c:choose><c:when test="${empty user}"><a class="button small login-link" href="${base}/login"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span>Đăng nhập</span></a></c:when><c:otherwise>
+      <a class="user-link" href="${base}${area}"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span><c:out value="${user.displayName}"/></span></a>
+      <form action="${base}/logout" method="post"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><button class="header-icon" aria-label="Đăng xuất" title="Đăng xuất"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#logout"/></svg></button></form>
+    </c:otherwise></c:choose>
+    <button class="header-icon nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="main-navigation"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#menu"/></svg></button>
+  </div>
+</div></header>
+<main id="main" class="${workspace ? 'workspace' : 'public-main'}">
+<c:if test="${workspace}">
+  <aside class="sidebar"><div class="sidebar-profile"><span class="sidebar-avatar"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg></span><div><p class="role-label"><c:out value="${user.roleLabel}"/></p><strong><c:out value="${user.displayName}"/></strong></div></div><p class="sidebar-caption">KHÔNG GIAN LÀM VIỆC</p><nav aria-label="Chức năng theo quyền">
+    <c:choose>
+      <c:when test="${user.role eq 'customer'}">
+        <a href="${base}/account/orders"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#receipt"/></svg><span>Đơn hàng của tôi</span></a><a href="${base}/account/cart"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#bag"/></svg><span>Giỏ hàng</span></a><a href="${base}/account/history"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#grid"/></svg><span>Đánh giá &amp; đổi trả</span></a><a href="${base}/account/profile"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span>Thông tin &amp; địa chỉ</span></a>
+      </c:when>
+      <c:when test="${user.role eq 'staff'}">
+        <a href="${base}/staff/orders"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#receipt"/></svg><span>Quản lý đơn hàng</span></a><a href="${base}/staff/new-order"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#receipt"/></svg><span>Tạo đơn tại quầy</span></a><a href="${base}/staff/stock"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#box"/></svg><span>Tra cứu tồn kho</span></a><a href="${base}/staff/messages"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#chat"/></svg><span>Liên hệ khách hàng</span></a><a href="${base}/profile"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span>Hồ sơ cá nhân</span></a>
+      </c:when>
+      <c:when test="${user.role eq 'manager'}">
+        <a href="${base}/manager"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#grid"/></svg><span>Tổng quan</span></a><a href="${base}/manager/products"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#box"/></svg><span>Sản phẩm</span></a><a href="${base}/manager/categories"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#grid"/></svg><span>Danh mục</span></a><a href="${base}/manager/inventory"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#box"/></svg><span>Nhập · xuất · kiểm kê</span></a><a href="${base}/manager/customers"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span>Khách hàng</span></a><a href="${base}/manager/staff"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span>Nhân viên</span></a><a href="${base}/manager/returns"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#rotate"/></svg><span>Xử lý đổi trả</span></a><a href="${base}/manager/revenue"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#chart"/></svg><span>Doanh thu &amp; lợi nhuận</span></a><a href="${base}/profile"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span>Hồ sơ cá nhân</span></a>
+      </c:when>
+      <c:when test="${user.role eq 'admin'}">
+        <a href="${base}/admin"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#grid"/></svg><span>Tổng quan</span></a><a href="${base}/admin/accounts"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#shield"/></svg><span>Tài khoản &amp; phân quyền</span></a><a href="${base}/admin/branches"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#store"/></svg><span>Quản lý cơ sở</span></a><a href="${base}/admin/categories"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#grid"/></svg><span>Danh mục dùng chung</span></a><a href="${base}/admin/recovery"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#shield"/></svg><span>Khôi phục mật khẩu</span></a><a href="${base}/admin/messages"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#chat"/></svg><span>Liên hệ khách hàng</span></a><a href="${base}/admin/revenue"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#chart"/></svg><span>Doanh thu tổng quan</span></a><a href="${base}/admin/logs"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#clock"/></svg><span>Nhật ký hoạt động</span></a><a href="${base}/admin/backups"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#rotate"/></svg><span>Sao lưu &amp; khôi phục</span></a><a href="${base}/admin/settings"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#settings"/></svg><span>Cấu hình cửa hàng</span></a><a href="${base}/profile"><svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#user"/></svg><span>Hồ sơ cá nhân</span></a>
+      </c:when>
+    </c:choose>
+  </nav></aside>
+</c:if>
+<div class="main-content">
+<c:if test="${not empty notice}"><div class="notice" role="status"><c:out value="${notice}"/></div></c:if>

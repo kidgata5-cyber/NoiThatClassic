@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<article class="product-card">
+  <a class="product-photo" href="${base}/product?id=${p.maSanPham}" aria-label='Xem <c:out value="${p.tenSanPham}"/>'>
+    <c:choose><c:when test="${not empty p.hinhAnh}"><img src="${base}/${p.hinhAnh.startsWith('upload-') ? 'media' : 'assets/images'}/<c:out value='${p.hinhAnh}'/>" alt='<c:out value="${p.tenSanPham}"/>' width="640" height="640" loading="lazy"></c:when><c:otherwise><span class="no-image">Đang cập nhật ảnh</span></c:otherwise></c:choose>
+    <c:if test="${p.soLuongTon le 0}"><span class="product-badge">Tạm hết hàng</span></c:if>
+    <span class="photo-arrow" aria-hidden="true"><svg class="icon"><use href="${base}/assets/icons.svg#diagonal"/></svg></span>
+  </a>
+  <div class="product-copy"><p class="product-category"><c:out value="${p.tenDanhMuc}"/></p><h3><a href="${base}/product?id=${p.maSanPham}"><c:out value="${p.tenSanPham}"/></a></h3><p class="product-price"><fmt:formatNumber value="${p.giaBan}"/> <span>₫</span></p></div>
+</article>

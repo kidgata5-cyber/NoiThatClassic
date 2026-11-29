@@ -1,0 +1,13 @@
+</div></main>
+<footer class="footer ${workspace ? 'portal-footer' : ''}">
+  <c:choose><c:when test="${workspace}">
+    <div class="footer-bottom"><a class="logo" href="${base}/home"><span class="wordmark">classic<span>living.</span></span></a><span>Không gian làm việc · <c:out value="${user.roleLabel}"/></span><a href="${base}/home">Về cửa hàng ↗</a></div>
+  </c:when><c:otherwise>
+    <div class="footer-main"><div class="footer-intro"><p class="eyebrow">MAKE ROOM FOR YOU</p><h2>Mỗi góc nhà,<br>một chút <em>bạn.</em></h2><a class="footer-contact" href="${base}/contact">Cùng tìm cảm hứng <svg class="icon" aria-hidden="true"><use href="${base}/assets/icons.svg#diagonal"/></svg></a></div>
+      <nav aria-label="Khám phá cửa hàng"><h3>KHÁM PHÁ</h3><a href="${base}/products">Bộ sưu tập nội thất</a><a href="${base}/products?sort=new">Sản phẩm mới</a><a href="${base}/contact">Liên hệ cửa hàng</a></nav>
+      <nav aria-label="Hỗ trợ tài khoản"><h3>ĐỒNG HÀNH CÙNG BẠN</h3><a href="${base}/account/orders">Theo dõi đơn hàng</a><a href="${base}/account/profile">Tài khoản của tôi</a><a href="${base}/account/history">Đánh giá &amp; đổi trả</a><a href="${base}/contact">Tư vấn sản phẩm</a></nav>
+    </div>
+    <div class="footer-bottom"><a class="logo" href="${base}/home"><svg class="brand-mark" aria-hidden="true"><use href="${base}/assets/icons.svg#brand"/></svg><span class="wordmark">classic<span>living.</span></span></a><span>Nội thất cho không gian sống của bạn.</span><span>DESIGNED FOR EVERYDAY LIVING</span></div>
+  </c:otherwise></c:choose>
+</footer>
+</body></html>

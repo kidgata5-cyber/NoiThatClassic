@@ -1,0 +1,7 @@
+# Copy to local.properties to override connection settings for run.ps1.
+# In Eclipse, add -Dclassic.config="D:/.../NoiThatClassic/config/local.properties"
+# to the Tomcat server launch VM arguments when using this external file.
+db.url=jdbc:sqlserver://localhost:1433;databaseName=NoiThatClassic;encrypt=true;trustServerCertificate=true;loginTimeout=5
+db.user=sa
+db.password=12345
+db.migrate=true

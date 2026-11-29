@@ -1,0 +1,4 @@
+eclipse.preferences.version=1
+# Eclipse JSP 1.4.900 expects javax TagExtraInfo, while this project uses Jakarta JSTL 3.
+# Ignore this specific IDE bridge failure. Other JSP validation remains enabled.
+validation.translation-tei-class-runtime-exception=0
